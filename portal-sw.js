@@ -1,6 +1,6 @@
 const PREFIX='iterevsky-portal-shell:';
-const CACHE=PREFIX+'v1';
-const ASSETS=new Set(["/index.html", "/style.css", "/app.js", "/theme.js", "/portal-pwa.js", "/portal.webmanifest", "/assets/favicon.svg", "/assets/wordmark.svg", "/assets/yo.svg", "/assets/river.svg", "/assets/social.png", "/assets/portal-icon-192.png", "/assets/portal-icon-512.png", "/assets/portal-maskable-512.png", "/assets/portal-apple-touch.png"]);
+const CACHE=PREFIX+'v2';
+const ASSETS=new Set(["/index.html", "/style.css", "/app.js", "/theme.js", "/portal-pwa.js", "/portal.webmanifest", "/assets/favicon.svg", "/assets/wordmark.svg", "/assets/yo.svg", "/assets/social.png", "/assets/portal-icon-192.png", "/assets/portal-icon-512.png", "/assets/portal-maskable-512.png", "/assets/portal-apple-touch.png"]);
 const ROOT=new Set(['/','/index.html']);
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll([...ASSETS].map(path=>new Request(path,{cache:'reload'})));}catch(error){await caches.delete(CACHE);throw error;}})());
