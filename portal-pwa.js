@@ -12,7 +12,13 @@
     if(typeof dialog.showModal==='function')dialog.showModal();else alert(dialog.innerText);
   });
   sync();
-  if('serviceWorker' in navigator&&window.isSecureContext&&(location.pathname==='/'||location.pathname==='/index.html')){
-    navigator.serviceWorker.register('/portal-sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker' in navigator && window.isSecureContext && location.pathname.startsWith('/ik/')){
+    (async()=>{
+      const registrations=await navigator.serviceWorker.getRegistrations();
+      const old=registrations.find(r=>r.scope===new URL('/',location.origin).href && [r.active,r.waiting,r.installing].some(w=>w&&w.scriptURL===new URL('/portal-sw.js',location.origin).href));
+      if(old)await old.unregister();
+      await navigator.serviceWorker.register('/ik/sw.js',{scope:'/ik/',updateViaCache:'none'});
+      if('caches' in window)for(const key of await caches.keys())if(key.startsWith('iterevsky-portal-shell:'))await caches.delete(key);
+    })().catch(()=>{});
   }
 })();
