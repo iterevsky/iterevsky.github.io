@@ -16,7 +16,7 @@
     (async()=>{
       const registrations=await navigator.serviceWorker.getRegistrations();
       const old=registrations.find(r=>r.scope===new URL('/',location.origin).href && [r.active,r.waiting,r.installing].some(w=>w&&w.scriptURL===new URL('/portal-sw.js',location.origin).href));
-      if(old)await old.unregister();
+      if(old){try{await old.update();}catch{}await old.unregister();}
       await navigator.serviceWorker.register('/ik/sw.js',{scope:'/ik/',updateViaCache:'none'});
       if('caches' in window)for(const key of await caches.keys())if(key.startsWith('iterevsky-portal-shell:'))await caches.delete(key);
     })().catch(()=>{});

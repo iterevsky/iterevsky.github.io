@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Восстановление ЭХО</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/favicon.svg"></head>
+<body><main class="shell" style="max-width:680px;padding:32px 20px"><p><a href="/ik/">← Все проекты</a></p><h1>Восстановление ЭХО</h1><p>Подключитесь к интернету. Будет обновлена только оболочка книги; заметки, закладки и другие данные сайта не очищаются.</p><p><button type="button" id="repair">Восстановить книгу</button></p><p role="status" id="status">Готово к восстановлению.</p><p><a href="/echo-reader/" id="open" target="_blank" rel="noopener">https://iterevsky.github.io/echo-reader/ ↗</a></p><noscript>Для восстановления необходимо включить JavaScript.</noscript></main>
+<script>
+const btn=document.getElementById('repair'),status=document.getElementById('status');
+const scope=new URL('/echo-reader/',location.origin).href;
+const workerUrl=new URL('/echo-reader/sw.js',location.origin).href;
+function buildOf(worker){return new Promise(resolve=>{
+  if(!worker)return resolve(null);
+  const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},1200);
+  channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.build||null);};
+  try{worker.postMessage({type:'ECHO_GET_BUILD'},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}
+});}
+btn.addEventListener('click',async()=>{
+  btn.disabled=true;status.textContent='Проверяем опубликованную оболочку…';
+  try{
+    if(!('serviceWorker' in navigator))throw Error('Браузер не поддерживает автономные приложения.');
+    const response=await fetch('/echo-reader/data/shell-manifest.json',{cache:'no-store',headers:{'X-Echo-Network-Only':'1'}});
+    if(!response.ok)throw Error('Манифест книги пока недоступен.');
+    const manifest=await response.json();
+    if(typeof manifest.build!=='string'||!manifest.build.startsWith('echo-shell-')||manifest.build==='echo-shell-editor-20261204T105802Z-3f335839')throw Error('Исправленная версия ещё не опубликована.');
+    const registration=await navigator.serviceWorker.register(workerUrl,{scope,updateViaCache:'none'});
+    await registration.update();
+    const end=Date.now()+180000;
+    while(Date.now()<end){
+      const active=registration.active;
+      if(active?.state==='activated'&&await buildOf(active)===manifest.build){
+        status.textContent='Оболочка обновлена. Откройте книгу по ссылке ниже.';return;
+      }
+      await new Promise(resolve=>setTimeout(resolve,500));
+    }
+    throw Error('Обновление не завершилось. Повторите после завершения публикации.');
+  }catch(e){status.textContent=e.message+' Данные не очищались.';}finally{btn.disabled=false;}
+});
+</script></body></html>
