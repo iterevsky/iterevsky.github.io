@@ -148,7 +148,7 @@ main {
 main h2 { font: 400 clamp(61px, 6.1vw, 87px)/1 Georgia, 'Times New Roman', serif; letter-spacing: .09em; }
 .cover h2 {
   font: 700 clamp(88px, 8.1vw, 120px)/.92 Arial, Helvetica, sans-serif;
-  letter-spacing: -.063em;
+  letter-spacing: -.063em; margin-block: auto;
   margin-left: -.055em;
 }
 .point {
@@ -225,9 +225,8 @@ dialog form { margin-top: 20px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .arrow, .subject { transition: transform .2s, color .2s; }
-  .drawing, .papers, .river { transition: transform .5s ease; }
+  .papers, .river { transition: transform .5s ease; }
   a:hover .arrow { transform: translate(2px, -2px); }
-  .cover:hover .drawing { transform: rotate(5deg); }
   .zettel:hover .papers { transform: rotate(-5deg); }
   .echo:hover .river { transform: scale(1.055); }
 }
