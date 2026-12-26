@@ -172,7 +172,7 @@ main h2 { font: 400 clamp(61px, 6.1vw, 87px)/1 Georgia, 'Times New Roman', serif
 /* Прямые ссылки на учебники */
 .subjects { padding: 0 var(--pad); }
 .subject {
-  min-height: calc((var(--block) + var(--gap)) / 3);
+  min-height: calc((var(--block) + var(--gap)) / 4);
   display: flex;
   align-items: center;
   gap: clamp(19px, 2.15vw, 31px);
@@ -186,6 +186,7 @@ main h2 { font: 400 clamp(61px, 6.1vw, 87px)/1 Georgia, 'Times New Roman', serif
 .sign { width: 2.15em; text-align: center; flex-shrink: 0; display: grid; place-items: center; }
 .letter { width: 1.22em; }
 .hundred { width: 2.28em; }
+.table-mark { width: 1.45em; }
 .subject .arrow { margin-left: auto; width: 1em; height: 1em; }
 
 /* Установка приложения и восстановление книги */

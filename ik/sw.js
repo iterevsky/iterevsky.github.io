@@ -1,5 +1,5 @@
 const PREFIX='iterevsky-ik-shell:';
-const CACHE=PREFIX+'v6';
+const CACHE=PREFIX+'v7';
 const ASSETS=new Set([
   '/ik/index.html', '/ik/home.css', '/app.js', '/theme.js', '/portal-pwa.js', '/portal.webmanifest',
   '/assets/favicon.svg', '/assets/wordmark.svg', '/assets/baza.svg', '/assets/echo.svg', '/assets/zettel.svg',
