@@ -1,3 +1,32 @@
-(()=>{const root=document.documentElement,btn=document.getElementById('theme'),text=document.getElementById('theme-text'),media=matchMedia('(prefers-color-scheme: dark)');const current=()=>root.dataset.theme||(media.matches?'dark':'light');function update(){const dark=current()==='dark';btn.setAttribute('aria-label',dark?'Включить светлую тему':'Включить тёмную тему');text.textContent=dark?'Светлая':'Тёмная'}btn.addEventListener('click',()=>{const next=current()==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('ik-portal:theme:v1',next)}catch{}update()});media.addEventListener('change',update);btn.hidden=false;update()})();
+(() => {
+  const root = document.documentElement;
+  const button = document.getElementById('theme');
+  const label = document.getElementById('theme-text');
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
-(()=>{const section=document.querySelector(".education"),summary=section?.querySelector("summary"),label=section?.querySelector(".courses-label"),close=section?.querySelector(".collapse-courses");if(!summary||!label||!close)return;const sync=()=>{label.textContent=section.open?"3 курса":"Показать курсы · 3";close.hidden=!section.open};section.addEventListener("toggle",sync);close.addEventListener("click",()=>{section.open=false;sync();summary.focus({preventScroll:true});summary.scrollIntoView({block:"nearest"})});sync()})();
+  const isDark = () => root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : systemTheme.matches;
+
+  function updateLabel() {
+    const dark = isDark();
+    button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
+    label.textContent = dark ? 'Светлая' : 'Тёмная';
+  }
+
+  button.addEventListener('click', () => {
+    const theme = isDark() ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem('ik-portal:theme:v1', theme);
+    } catch {
+      // При отключённом хранилище выбранная тема действует до перезагрузки.
+    }
+    updateLabel();
+  });
+
+  if (systemTheme.addEventListener) systemTheme.addEventListener('change', updateLabel);
+  else systemTheme.addListener(updateLabel);
+  updateLabel();
+  button.hidden = false;
+})();

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 243" fill="none">
+  <g stroke="#d2dfff" stroke-width=".85" opacity=".32">
+    <path stroke-dasharray="3 4" d="M0 123H352M183 0V242M66 6l234 234M66 240 300 6"/>
+    <circle cx="183" cy="123" r="111"/>
+    <path d="M104.5 44.5H262v157H104.5Z"/>
+  </g>
+  <g transform="translate(183 123) rotate(-21)" stroke="#d2dfff" stroke-width=".92">
+    <g opacity=".6">
+      <circle r="86"/>
+      <ellipse rx="19" ry="86"/>
+      <ellipse rx="39" ry="86"/>
+      <ellipse rx="57" ry="86"/>
+      <ellipse rx="72" ry="86"/>
+      <ellipse rx="82" ry="86"/>
+      <ellipse cx="0" cy="0.0" rx="86.0" ry="15.5"/>
+      <ellipse cx="0" cy="-18.6" rx="83.9" ry="15.1"/>
+      <ellipse cx="0" cy="18.6" rx="83.9" ry="15.1"/>
+      <ellipse cx="0" cy="-37.2" rx="77.1" ry="13.9"/>
+      <ellipse cx="0" cy="37.2" rx="77.1" ry="13.9"/>
+      <ellipse cx="0" cy="-53.9" rx="66.1" ry="11.9"/>
+      <ellipse cx="0" cy="53.9" rx="66.1" ry="11.9"/>
+      <ellipse cx="0" cy="-67.6" rx="51.3" ry="9.2"/>
+      <ellipse cx="0" cy="67.6" rx="51.3" ry="9.2"/>
+      <ellipse cx="0" cy="-78.4" rx="31.6" ry="5.7"/>
+      <ellipse cx="0" cy="78.4" rx="31.6" ry="5.7"/>
+    </g>
+    <path d="M0 -127V127M-166 0H166" stroke-opacity=".5"/>
+    <ellipse rx="159" ry="40" stroke="#e4eea6" stroke-width="1.25"/>
+    <circle cx="-139.8" cy="19" r="5.6" fill="#eff594" stroke="none"/>
+    <circle cx="115" cy="-27.65" r="4" fill="#eff594" stroke="none"/>
+  </g>
+  <path d="M68 123h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+  <path d="M179 12h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+  <path d="M179 234h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+  <path d="M290 123h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+  <path d="M100 44h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+  <path d="M258 201h8m-4 -4v8" stroke="#d2dfff" stroke-opacity=".7"/>
+</svg>

@@ -1,6 +1,11 @@
 const PREFIX='iterevsky-ik-shell:';
-const CACHE=PREFIX+'v5';
-const ASSETS=new Set(["/ik/index.html", "/style.css", "/app.js", "/theme.js", "/portal-pwa.js", "/portal.webmanifest", "/assets/favicon.svg", "/assets/wordmark.svg", "/assets/yo.svg", "/assets/portal-icon-192.png", "/assets/portal-icon-512.png", "/assets/portal-maskable-512.png", "/assets/portal-apple-touch.png"]);
+const CACHE=PREFIX+'v6';
+const ASSETS=new Set([
+  '/ik/index.html', '/ik/home.css', '/app.js', '/theme.js', '/portal-pwa.js', '/portal.webmanifest',
+  '/assets/favicon.svg', '/assets/wordmark.svg', '/assets/baza.svg', '/assets/echo.svg', '/assets/zettel.svg',
+  '/assets/portal-icon-192.png', '/assets/portal-icon-512.png',
+  '/assets/portal-maskable-512.png', '/assets/portal-apple-touch.png'
+]);
 const ROOT=new Set(['/ik/','/ik/index.html']);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
