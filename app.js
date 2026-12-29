@@ -29,4 +29,28 @@
   else systemTheme.addListener(updateLabel);
   updateLabel();
   button.hidden = false;
+
+  // Запомним карточку только в этой записи истории. Переход выполняет браузер.
+  const projects = document.getElementById('projects');
+  projects.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    const card = event.target.closest('a[href]');
+    if (card && !card.target) {
+      history.replaceState({ ...history.state, ikCard: card.href }, '');
+    }
+  });
+
+  window.addEventListener('pageshow', event => {
+    const href = history.state?.ikCard;
+    if (!href) return;
+    if (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+    const card = Array.from(projects.querySelectorAll('a')).find(link => link.href === href);
+    // Браузер может сначала вернуть фокус к якорю #projects.
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body || document.activeElement === projects) {
+        card?.focus({ preventScroll: true });
+      }
+    });
+  });
 })();

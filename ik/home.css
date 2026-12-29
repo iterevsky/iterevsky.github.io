@@ -151,6 +151,13 @@ main h2 { font: 400 clamp(61px, 6.1vw, 87px)/1 Georgia, 'Times New Roman', serif
   letter-spacing: -.063em; margin-block: auto;
   margin-left: -.055em;
 }
+.guide {
+  margin: 0;
+  max-width: 53%;
+  font-size: clamp(13px, 1.04vw, 15px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .point {
   display: inline-block;
   width: .137em;
@@ -200,6 +207,8 @@ footer {
   padding-top: 9px;
   color: var(--muted);
 }
+.offline { grid-column: 1 / -1; margin: 0; text-align: center; text-wrap: balance; }
+dialog strong { overflow-wrap: anywhere; }
 footer a { grid-column: -2; justify-self: end; gap: 5px; min-height: 44px; }
 #portal-install { color: var(--ink); font-weight: 600; }
 dialog {
@@ -254,7 +263,9 @@ dialog form { margin-top: 20px; }
   .cover, .poster { min-height: clamp(156px, 44vw, 225px); padding: var(--pad); }
   .category { font-size: 10px; }
   .cover h2 { font-size: clamp(54px, 16.8vw, 92px); }
-  .drawing { right: 0; width: 44%; }
+  .guide { max-width: 100%; }
+  .drawing { right: 0; width: 44%; height: calc(100% - 48px); }
+  .offline { margin-top: 6px; text-align: left; }
   .caption { font-size: 14px; gap: 5px; }
   .subject { font-size: clamp(18px, 5vw, 23px); min-height: clamp(59px, 15.8vw, 75px); gap: clamp(12px, 4vw, 25px); }
   .subject .arrow { width: 20px; height: 20px; }
