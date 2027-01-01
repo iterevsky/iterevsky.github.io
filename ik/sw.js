@@ -1,8 +1,8 @@
 const PREFIX='iterevsky-ik-shell:';
-const CACHE=PREFIX+'v10';
+const CACHE=PREFIX+'v11';
 const ASSETS=new Set([
   '/ik/index.html', '/ik/home.css', '/app.js', '/theme.js', '/portal-pwa.js', '/portal.webmanifest',
-  '/assets/favicon.svg', '/assets/wordmark.svg', '/assets/baza.svg', '/assets/echo.svg', '/assets/zettel.svg',
+  '/assets/favicon.svg', '/assets/wordmark.svg', '/assets/baza-maintenance.webp', '/assets/echo.svg', '/assets/zettel.svg',
   '/assets/portal-icon-192.png', '/assets/portal-icon-512.png',
   '/assets/portal-maskable-512.png', '/assets/portal-apple-touch.png'
 ]);
